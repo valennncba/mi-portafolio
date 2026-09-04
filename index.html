@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentín Córdoba — Desarrollador Backend & Estudiante de Tecnología</title>
+  <meta name="description" content="Portafolio profesional de Valentín Córdoba. Desarrollador Backend enfocado en NestJS, bases de datos y arquitectura de sistemas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --card-bg: #121215;
+      --card-bg-hover: #17171c;
+      --border-color: #27272a;
+      --border-focus: #3f3f46;
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-yellow: #FACC15;
+      --accent-yellow-hover: #EAB308;
+      --accent-alpha: rgba(250, 204, 21, 0.08);
+      --radius: 8px;
+      --radius-sm: 6px;
+      --font-main: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --container-max: 980px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::selection {
+      background-color: var(--accent-yellow);
+      color: #09090b;
+    }
+
+    /* Contenedor centralizado */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* HEADER & NAVEGACIÓN */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+      gap: 1.5rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--accent-yellow);
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .logo:hover {
+      opacity: 0.85;
+    }
+
+    .quote-badge {
+      display: none;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-left: 1px solid var(--border-color);
+      padding-left: 1rem;
+      max-width: 380px;
+      line-height: 1.35;
+      font-style: italic;
+    }
+
+    @media (min-width: 768px) {
+      .quote-badge {
+        display: block;
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-yellow);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 0 3.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-yellow);
+      background-color: var(--accent-alpha);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 0.3rem 0.65rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-yellow);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title .name-highlight {
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      color: var(--text-secondary);
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 680px;
+    }
+
+    /* SECCIONES COMUNES */
+    .section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-yellow);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    /* HABILIDADES (4 TARJETAS) */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skill-card:hover {
+      border-color: var(--border-focus);
+      background-color: var(--card-bg-hover);
+      transform: translateY(-2px);
+    }
+
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .skill-card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-card-id {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-yellow);
+      opacity: 0.9;
+    }
+
+    .skill-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .skill-tag {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background-color: rgba(39, 39, 42, 0.45);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.65rem;
+      line-height: 1.3;
+      transition: all 0.2s ease;
+    }
+
+    .skill-card:hover .skill-tag {
+      border-color: #333338;
+      color: var(--text-primary);
+    }
+
+    /* PROYECTOS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+      position: relative;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-focus);
+      background-color: var(--card-bg-hover);
+      transform: translateY(-2px);
+    }
+
+    .project-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-yellow);
+      background-color: var(--accent-alpha);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.55rem;
+      letter-spacing: 0.5px;
+    }
+
+    .project-pin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-yellow);
+      background-color: #1a1910;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.75rem;
+      font-weight: 500;
+    }
+
+    .project-title {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+      max-width: 820px;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .project-tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      list-style: none;
+    }
+
+    .project-tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.2rem 0.5rem;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: #18181b;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1.15rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      background-color: #27272a;
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    .btn-action .arrow-icon {
+      transition: transform 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .btn-action:hover .arrow-icon {
+      transform: translateX(3px);
+    }
+
+    /* CONTACTO */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-item {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--border-focus);
+      background-color: var(--card-bg-hover);
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      width: 100%;
+    }
+
+    .contact-link:hover {
+      color: var(--accent-yellow);
+    }
+
+    .contact-link .ext-arrow {
+      font-size: 0.95rem;
+      color: var(--accent-yellow);
+      transition: transform 0.2s ease;
+    }
+
+    .contact-link:hover .ext-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    /* Bloque especial para correo: solo visual + botón copiar */
+    .email-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    .email-text {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      user-select: all;
+      word-break: break-all;
+    }
+
+    .btn-copy {
+      background-color: rgba(39, 39, 42, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      padding: 0.35rem 0.6rem;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-copy:hover {
+      background-color: #27272a;
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    .btn-copy.copied {
+      background-color: #1a1910;
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    /* Cita destacada */
+    .quote-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-yellow);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .quote-icon {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--accent-yellow);
+      flex-shrink: 0;
+    }
+
+    .quote-content {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .quote-author {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      font-style: normal;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border-color);
+      background-color: #09090b;
+      padding: 2.25rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-copy {
+      color: var(--text-secondary);
+    }
+
+    .footer-top-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      transition: color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .footer-top-link:hover {
+      color: var(--accent-yellow);
+    }
+
+    /* TOAST DE FEEDBACK */
+    .toast-feedback {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: #18181b;
+      color: var(--text-primary);
+      border: 1px solid var(--accent-yellow);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+    }
+
+    .toast-feedback.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .header-inner {
+        height: 60px;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.82rem;
+      }
+
+      .hero {
+        padding: 3.5rem 0 2.5rem 0;
+      }
+
+      .section {
+        padding: 3.5rem 0;
+      }
+
+      .project-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-action {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#" class="logo" title="Valentín Córdoba">VC.</a>
+        <div class="quote-badge">
+          "Siempre parece imposible hasta que se hace" — Nelson Mandela
+        </div>
+      </div>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-meta">
+          <span class="status-dot"></span>
+          <span>SISTEMA / PERFIL ACTIVO</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="name-highlight">Valentín Córdoba</span> — Desarrollador Backend &amp; Estudiante de Tecnología.
+        </h1>
+        <p class="hero-subtitle">
+          Enfocado en el desarrollo backend con NestJS, bases de datos y arquitectura de sistemas.
+        </p>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="section" id="habilidades">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// COMPETENCIAS</span>
+          <h2 class="section-title">Habilidades Técnicas</h2>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Backend -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <h3 class="skill-card-title">Backend</h3>
+              <span class="skill-card-id">01</span>
+            </div>
+            <ul class="skill-tag-list">
+              <li class="skill-tag">NestJS</li>
+              <li class="skill-tag">Node.js</li>
+              <li class="skill-tag">Python</li>
+              <li class="skill-tag">TypeScript</li>
+              <li class="skill-tag">JWT / Autenticación</li>
+              <li class="skill-tag">Sequelize ORM</li>
+            </ul>
+          </div>
+
+          <!-- Bases de Datos -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <h3 class="skill-card-title">Bases de Datos</h3>
+              <span class="skill-card-id">02</span>
+            </div>
+            <ul class="skill-tag-list">
+              <li class="skill-tag">MySQL / SQL</li>
+              <li class="skill-tag">Modelado de BD</li>
+              <li class="skill-tag">Normalización 1FN-3FN</li>
+              <li class="skill-tag">Diagramas ER</li>
+            </ul>
+          </div>
+
+          <!-- Frontend -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <h3 class="skill-card-title">Frontend</h3>
+              <span class="skill-card-id">03</span>
+            </div>
+            <ul class="skill-tag-list">
+              <li class="skill-tag">Angular</li>
+              <li class="skill-tag">HTML5</li>
+              <li class="skill-tag">CSS3</li>
+              <li class="skill-tag">JavaScript</li>
+            </ul>
+          </div>
+
+          <!-- Herramientas & Otros -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <h3 class="skill-card-title">Herramientas &amp; Otros</h3>
+              <span class="skill-card-id">04</span>
+            </div>
+            <ul class="skill-tag-list">
+              <li class="skill-tag">Git / GitHub</li>
+              <li class="skill-tag">Docker</li>
+              <li class="skill-tag">Arduino / Robótica</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// ENTREGAS &amp; DESARROLLOS</span>
+          <h2 class="section-title">Proyectos</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Proyecto Aniversario -->
+          <article class="project-card">
+            <div class="project-meta-row">
+              <span class="project-status">PROYECTO INTERACTIVO</span>
+              <div class="project-pin-badge">
+                <span>🔑</span>
+                <span>PIN de acceso: <strong>280925</strong></span>
+              </div>
+            </div>
+
+            <h3 class="project-title">Página Interactiva de Aniversario</h3>
+            
+            <p class="project-desc">
+              Aplicación web interactiva con validador de PIN, contador de tiempo transcurrido en vivo, carrusel 3D de recuerdos con soporte táctil, carta interactiva y reproductor de música de fondo.
+            </p>
+
+            <div class="project-footer">
+              <ul class="project-tech-tags">
+                <li class="project-tech-tag">JavaScript (ES6+)</li>
+                <li class="project-tech-tag">CSS 3D Transforms</li>
+                <li class="project-tech-tag">HTML5 Canvas</li>
+                <li class="project-tech-tag">Web Audio API</li>
+                <li class="project-tech-tag">Touch Events</li>
+              </ul>
+
+              <a href="./proyectos/aniversario/index.html" class="btn-action" title="Abrir Página Interactiva de Aniversario">
+                <span>Ver proyecto</span>
+                <span class="arrow-icon" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// COMUNICACIÓN</span>
+          <h2 class="section-title">Contacto</h2>
+        </div>
+
+        <div class="contact-grid">
+          <!-- GitHub -->
+          <div class="contact-item">
+            <span class="contact-label">Repositorio de Código</span>
+            <a href="https://github.com/valennncba" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <span>GitHub (valennncba)</span>
+              <span class="ext-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- LinkedIn -->
+          <div class="contact-item">
+            <span class="contact-label">Red Profesional</span>
+            <a href="https://www.linkedin.com/in/valent%C3%ADn-c%C3%B3rdoba-6519b63b6/" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <span>LinkedIn (Valentín Córdoba)</span>
+              <span class="ext-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Correo (SOLO VISUAL) -->
+          <div class="contact-item">
+            <span class="contact-label">Correo Electrónico</span>
+            <div class="email-container">
+              <span class="email-text" id="user-email">valencordoba795@gmail.com</span>
+              <button class="btn-copy" id="copy-email-btn" onclick="copyEmail()" aria-label="Copiar correo al portapapeles">
+                <span id="copy-icon">📋</span>
+                <span id="copy-text">Copiar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CITA AL PIE DE CONTACTO -->
+        <div class="quote-card">
+          <span class="quote-icon" aria-hidden="true">VC.</span>
+          <div class="quote-content">
+            "Siempre parece imposible hasta que se hace"
+            <div class="quote-author">— Nelson Mandela</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        &copy; 2026 Valentín Córdoba &mdash; Si lees esto gracias por llegar al final &hearts;
+      </div>
+      <a href="#hero" class="footer-top-link">
+        <span>Volver arriba</span>
+        <span aria-hidden="true">&uarr;</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast" class="toast-feedback" role="alert" aria-live="polite">
+    Correo copiado al portapapeles
+  </div>
+
+  <script>
+    function copyEmail() {
+      const email = document.getElementById('user-email').innerText.trim();
+      const btn = document.getElementById('copy-email-btn');
+      const copyIcon = document.getElementById('copy-icon');
+      const copyText = document.getElementById('copy-text');
+      const toast = document.getElementById('toast');
+
+      function onCopySuccess() {
+        btn.classList.add('copied');
+        copyIcon.textContent = '✓';
+        copyText.textContent = 'Copiado';
+
+        if (toast) {
+          toast.classList.add('show');
+          setTimeout(() => {
+            toast.classList.remove('show');
+          }, 2400);
+        }
+
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          copyIcon.textContent = '📋';
+          copyText.textContent = 'Copiar';
+        }, 2200);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email)
+          .then(onCopySuccess)
+          .catch(() => fallbackCopy(email, onCopySuccess));
+      } else {
+        fallbackCopy(email, onCopySuccess);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        callback();
+      } catch (err) {
+        console.error('No se pudo copiar el texto: ', err);
+      }
+      document.body.removeChild(textArea);
+    }
+  </script>
+</body>
+</html>
