@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nueve ventanas para la enana</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101a4a">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--noche:#101a4a;--azul:#2e5fd0;--crema:#fff1d6;--tinta:#1d1838;--rojo:#d9203f;--luz:#ffd34d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:linear-gradient(#0b1033 0 25%,#141d55 25% 50%,#22307a 50% 75%,#33459c 75%);color:var(--crema);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Jersey 10',monospace;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+img.px,canvas.pixel,#cielo,#patio{image-rendering:pixelated}
+#cielo{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header{text-align:center;padding:26px 72px 14px}
+h1{font-size:clamp(44px,12vw,68px)}
+header p{margin-top:8px}
+#son{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:0;background:var(--crema);color:var(--tinta);font-size:20px}
+#son.no{opacity:.5;text-decoration:line-through}
+main{display:grid;justify-items:center}
+.casa{width:min(90vw,430px)}
+.techo{height:clamp(46px,13vw,62px);margin:0 -10px;background:repeating-linear-gradient(#c23a3a 0 8px,#9c2737 8px 12px);clip-path:polygon(16% 0,84% 0,84% 25%,89% 25%,89% 50%,94% 50%,94% 75%,100% 75%,100% 100%,0 100%,0 75%,6% 75%,6% 50%,11% 50%,11% 25%,16% 25%)}
+.pared{padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 14px;background:#f3d9ac;background-image:linear-gradient(#e2c18a 2px,#0000 2px),linear-gradient(90deg,#e2c18a 2px,#0000 2px);background-size:100% 14px,28px 28px}
+.v{position:relative;aspect-ratio:1/1.08;padding:0;background:#17265f;border:5px solid #fff;box-shadow:0 6px 0 #b98a52,inset 0 0 0 3px #0c1540;color:#fff;font:400 35px/1 'Jersey 10',monospace}
+.v.cerrada{background:linear-gradient(90deg,#2e5fd0 47%,#17337f 47% 53%,#2e5fd0 53%)}
+.v.cerrada::before{content:"";position:absolute;inset:8px;background:repeating-linear-gradient(#0000 0 6px,#1f459f 6px 9px)}
+.v span{position:relative;display:inline-block;padding:3px 7px;background:var(--tinta)}
+.v.abierta{background:var(--luz);color:var(--tinta);box-shadow:0 6px 0 #b98a52,0 0 26px #ffd34d99}
+.v.abierta span{background:none;position:absolute;left:0;top:1px;font-size:28px}
+.v img{width:62%;margin-top:12%;display:block;margin-inline:auto}
+.v.hecha{background:#ffb3c4}
+.v.hecha::after{content:"";position:absolute;right:-9px;bottom:-9px;width:26px;height:26px;background:var(--cz) center/contain;image-rendering:pixelated}
+.v.hoy{animation:late 1s steps(2) infinite}@keyframes late{50%{translate:0 -5px}}
+#patio{display:block;width:100%;height:150px;object-fit:cover}
+#aviso{min-height:1.5em;padding:14px 16px 0;text-align:center;font-weight:800}
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--noche);color:var(--crema);overflow:auto;overscroll-behavior:contain}
+.d{width:min(100%,560px);min-height:100%;margin:auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:14px}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.barra button{min-width:44px;height:44px;background:#2a3a86;font-weight:800;padding:0 14px}
+#info{font-weight:800;color:var(--luz);text-align:right}
+.d h2{font-size:clamp(38px,10vw,50px)}
+.boton{display:block;min-height:52px;padding:10px 26px;background:var(--rojo);color:#fff;font:400 28px 'Jersey 10',monospace;box-shadow:0 5px 0 #8f1230;align-self:center}
+.boton:active{translate:0 4px;box-shadow:0 1px 0 #8f1230}
+.suave{min-height:44px;padding:0 18px;background:#2a3a86;font-weight:800;align-self:center}
+.portada{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:18px}.portada img{width:132px}
+#caja{display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;justify-content:safe center;user-select:none;-webkit-user-select:none}
+canvas.pixel{display:block;width:min(100%,calc(62svh*var(--r)));touch-action:none;border:4px solid var(--crema)}
+.pista{width:100%;font-weight:700;min-height:3em;text-align:center}.cartel{min-height:3.2em;display:grid;place-items:center;padding:8px 12px;background:var(--crema);color:var(--tinta);line-height:1.3}
+.mandos{display:flex;gap:10px;width:100%;justify-content:center}.mando{flex:1;max-width:92px;height:62px;background:var(--azul);box-shadow:0 5px 0 #17337f;font:400 26px 'Jersey 10',monospace;touch-action:none;user-select:none;-webkit-touch-callout:none}
+.mandos:has(:nth-child(3):last-child) .arr{max-width:none;margin-left:12px;background:var(--rojo);box-shadow:0 5px 0 #8f1230}
+.memo{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(100%,56svh)}
+.carta{aspect-ratio:1;background:#2e5fd0 var(--cz) center/46% no-repeat;image-rendering:pixelated;border:4px solid var(--crema)}.carta.vuelta{background-size:cover;background-position:50% 35%;image-rendering:auto}.carta.par{border-color:var(--luz)}
+.cruci{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:min(100%,48svh)}
+.cruci button{position:relative;aspect-ratio:1;padding:0;background:var(--crema);color:var(--tinta);font-weight:800;font-size:clamp(14px,4.2vw,20px);line-height:1}
+.cruci small{position:absolute;left:2px;top:1px;font-size:9px}.cruci .act{background:#a9c6ff}.cruci .fija{background:#ffb3c4}.cruci .sel{background:var(--luz)}
+.teclado{width:100%;display:grid;gap:6px}.teclado div{display:flex;gap:4px;justify-content:center}.teclado button{flex:1;max-width:46px;height:44px;padding:0;background:#2a3a86;font-weight:800}.teclado .ancha{flex:2;max-width:92px;background:var(--azul)}
+.trivia{width:100%;display:grid;gap:12px;margin-block:auto}.trivia h3{font-size:34px;margin-bottom:8px}.opcion{min-height:54px;padding:10px 16px;background:var(--crema);color:var(--tinta);font-weight:800;text-align:left}.opcion.bien{background:#9be3a5}.opcion.mal{background:#ff9aa9}.trivia .boton{justify-self:center}
+.rompe{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:min(100%,46svh)}.rompe.lista{gap:0}.rompe button{aspect-ratio:1;padding:0;background:url(cena.jpg) 0 0/300% 400%}.rompe .sel{outline:4px solid var(--luz);outline-offset:-4px}.rompe .ok{cursor:default}
+#premio{display:grid;gap:14px}#premio>img{width:100%;max-height:58svh;object-fit:contain;background:#080d2b;display:block}
+.vale{padding:18px 20px;background:var(--rojo);color:#fff;border:3px dashed #ffb3c4}.vale b{font:400 30px 'Jersey 10',monospace;display:block}
+.hoja{background:var(--crema);color:var(--tinta);padding:22px;display:grid;gap:12px}.hoja h3{font-size:27px;color:#1f459f}.hoja .boton{justify-self:center}
+.sello{justify-self:center;rotate:-7deg;border:5px solid var(--rojo);color:var(--rojo);padding:8px 18px;font:400 40px/1 'Jersey 10',monospace;text-align:center}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.v.hoy{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<button id="son" aria-label="Sonido" aria-pressed="true">♪</button>
+<header><h1>Nueve ventanas para la enana</h1><p>Una por día, hasta que empiece 2027.</p></header>
+<main>
+ <div class="casa"><div class="techo"></div><div class="pared" id="pared"></div></div>
+ <canvas id="patio" width="240" height="50" aria-hidden="true"></canvas>
+</main>
+<dialog id="dia" aria-labelledby="titulo"><div class="d">
+ <div class="barra"><button id="salir">Volver</button><p id="info" role="status"></p></div>
+ <div class="portada" id="portada"><img class="px" id="icono" alt=""><h2 id="titulo"></h2><p id="intro"></p><button class="boton" id="jugar">Jugar</button></div>
+ <div id="caja" hidden></div>
+ <div id="premio" hidden></div>
+</div></dialog>
+<script src="textos.js"></script>
+<script src="dibujos.js"></script>
+<script>let sonido=true;</script>
+<script src="juegos.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),PRUEBA=location.hash==='#gordito',K=PRUEBA?'adv-prueba-':'adv-';
+const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(K+k))??d}catch{return d}},poner=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch{}};
+const hechas=new Set(leer('hechas',[])),url={};for(const n in IMG)url[n]=IMG[n].toDataURL();
+document.documentElement.style.setProperty('--cz',`url(${url.corazon})`);
+sonido=leer('sonido',true);const pintaSon=()=>{$('#son').classList.toggle('no',!sonido);$('#son').setAttribute('aria-pressed',sonido)};pintaSon();
+$('#son').onclick=()=>{sonido=!sonido;poner('sonido',sonido);pintaSon();bip(700)};
+
+const inicio=d=>new Date(...d.fecha),abierta=d=>PRUEBA||new Date()>=inicio(d);
+const aviso=el('p');aviso.id='aviso';aviso.setAttribute('role','status');$('.casa').after(aviso);
+function pared(){
+ let hoy=-1;DIAS.forEach((d,i)=>{if(abierta(d)&&!hechas.has(i)&&hoy<0)hoy=i});
+ $('#pared').replaceChildren(...DIAS.map((d,i)=>{const b=el('button','v '+(abierta(d)?'abierta':'cerrada')+(hechas.has(i)?' hecha':'')+(i===hoy?' hoy':'')),n=d.fecha[2];
+  b.append(el('span','',n));if(abierta(d)){const m=el('img','px');m.src=url[d.icono];m.alt='';b.append(m)}
+  b.setAttribute('aria-label',`Día ${n}: `+(abierta(d)?d.titulo:'todavía cerrada'));
+  b.onclick=()=>{if(abierta(d))return abrir(i);const h=(inicio(d)-new Date())/36e5;bip(180,.15);aviso.textContent=h<1?`Falta ${Math.ceil(h*60)} min para el ${n}`:h<24?`Faltan ${Math.ceil(h)} horas para el ${n}`:`Esta se abre el ${n}. No espíes.`};return b}))}
+
+// Fondo
+const cie=$('#cielo');function cielo(){cie.width=innerWidth/4;cie.height=innerHeight/4;const x=cie.getContext('2d');x.fillStyle='#fff';for(let i=0;i<70;i++){x.globalAlpha=.35+(i%5)*.13;x.fillRect(azar(i)*cie.width|0,azar(i+99)*cie.height|0,1,1)}x.globalAlpha=1;x.fillStyle='#fff1d6';const a=9;x.fillRect(a,5,7,11);x.fillRect(a-2,7,11,7);x.fillStyle='#e3c48f';x.fillRect(a+1,8,2,2);x.fillRect(a+4,11,2,1)}cielo();addEventListener('resize',cielo);
+const pt=$('#patio').getContext('2d');let cuadroN=0;
+function patio(){const t=cuadroN++;pt.clearRect(0,0,240,50);pt.fillStyle='#1d4a45';for(let i=0;i<10;i++){pt.fillRect(i*26-6,12,26,20);pt.fillRect(i*26-3,8,17,5)}pt.fillStyle='#2f8a4c';pt.fillRect(0,31,240,19);pt.fillStyle='#4db566';pt.fillRect(0,31,240,2);pon(pt,EL[0],98,13);pon(pt,ELLA[0],114,16);pon(pt,PEPITO[t%2],134,22,true);pt.drawImage(IMG.corazon,108,t%2)}
+patio();setInterval(()=>{if(!document.hidden)patio()},450);
+
+// Día
+const D=$('#dia');let parar=null,actual=0;const info=t=>$('#info').textContent=t;
+function vista(q){for(const k of['portada','caja','premio'])$('#'+k).hidden=k!==q;D.scrollTop=0}
+function frenar(){parar?.();parar=null}
+function abrir(i){actual=i;const d=DIAS[i];frenar();info('');$('#icono').src=url[d.icono];$('#titulo').textContent=d.titulo;$('#intro').textContent=d.intro;if(!D.open)D.showModal();if(hechas.has(i))premio();else vista('portada')}
+function jugar(){const i=actual,d=DIAS[i];frenar();$('#caja').replaceChildren();vista('caja');let ya=false;bip(520);bip(780,.1,.05,'square',.09);
+ parar=JUEGOS[d.juego]($('#caja'),extra=>{if(ya||actual!==i||!D.open)return;ya=true;hechas.add(i);poner('hechas',[...hechas]);poner('cruci',{});frenar();[523,659,784,1047].forEach((f,k)=>bip(f,.18,.05,'square',k*.12));pared();premio(typeof extra==='string'?extra:'')},info,{leer:()=>leer('cruci',{}),poner:v=>poner('cruci',v)})}
+function premio(extra=''){const p=DIAS[actual].premio,P=$('#premio');info(extra);P.replaceChildren();const m=el('img');m.src=p.foto;m.alt=p.titulo;P.append(m,el('h2','',p.titulo));p.texto.forEach(t=>P.append(el('p','',t)));
+ if(p.vale){const v=el('div','vale');v.append(el('b','','Ganaste un vale'),el('span','',p.vale+'. Mandame captura para canjearlo.'));P.append(v)}
+ if(p.carta){const h=el('div','hoja');CARTA.forEach(([a,b])=>{if(a)h.append(el('h3','',a));h.append(el('p','',b))});const sello=()=>{h.querySelector('.boton')?.remove();h.append(el('div','sello','Contratado'),el('p','','Contrato firmado. No se aceptan devoluciones. Feliz 2027, mi amor.'))};
+  if(leer('contrato',false))sello();else{const b=el('button','boton','Contratarlo');b.onclick=()=>{poner('contrato',true);[523,659,784,1047,1319].forEach((f,k)=>bip(f,.2,.05,'square',k*.12));sello()};h.append(b)}P.append(h)}
+ const r=el('button','suave','Jugar de nuevo');r.onclick=jugar;P.append(r);r.style.justifySelf='center';vista('premio')}
+$('#jugar').onclick=jugar;$('#salir').onclick=()=>D.close();D.onclose=()=>{frenar();$('#caja').replaceChildren();pared()};
+pared();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!D.open)pared()});setInterval(()=>{if(!D.open)pared()},60000);
+}
+</script>
+</body>
+</html>
