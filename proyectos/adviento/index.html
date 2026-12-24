@@ -19,8 +19,8 @@ img.px,canvas.pixel,#cielo,#patio{image-rendering:pixelated}
 header{text-align:center;padding:26px 72px 14px}
 h1{font-size:clamp(44px,12vw,68px)}
 header p{margin-top:8px}
-#son{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:0;background:var(--crema);color:var(--tinta);font-size:20px}
-#son.no{opacity:.5;text-decoration:line-through}
+#son{position:absolute;right:12px;top:12px}.son,.barra .son{width:44px;height:44px;padding:0;flex:none;background:var(--crema);color:var(--tinta);font-size:20px}
+.son.no{opacity:.5;text-decoration:line-through}
 main{display:grid;justify-items:center}
 .casa{width:min(90vw,430px)}
 .techo{height:clamp(46px,13vw,62px);margin:0 -10px;background:repeating-linear-gradient(#c23a3a 0 8px,#9c2737 8px 12px);clip-path:polygon(16% 0,84% 0,84% 25%,89% 25%,89% 50%,94% 50%,94% 75%,100% 75%,100% 100%,0 100%,0 75%,6% 75%,6% 50%,11% 50%,11% 25%,16% 25%)}
@@ -41,7 +41,7 @@ dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;
 .d{width:min(100%,560px);min-height:100%;margin:auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:14px}
 .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
 .barra button{min-width:44px;height:44px;background:#2a3a86;font-weight:800;padding:0 14px}
-#info{font-weight:800;color:var(--luz);text-align:right}
+#info{flex:1;font-weight:800;color:var(--luz);text-align:right}
 .d h2{font-size:clamp(38px,10vw,50px)}
 .boton{display:block;min-height:52px;padding:10px 26px;background:var(--rojo);color:#fff;font:400 28px 'Jersey 10',monospace;box-shadow:0 5px 0 #8f1230;align-self:center}
 .boton:active{translate:0 4px;box-shadow:0 1px 0 #8f1230}
@@ -70,30 +70,34 @@ canvas.pixel{display:block;width:min(100%,calc(62svh*var(--r)));touch-action:non
 </head>
 <body>
 <canvas id="cielo" aria-hidden="true"></canvas>
-<button id="son" aria-label="Sonido" aria-pressed="true">♪</button>
+<button id="son" class="son" aria-label="Música y sonido" aria-pressed="true">♪</button>
 <header><h1>Nueve ventanas para la enana</h1><p>Una por día, hasta que empiece 2027.</p></header>
 <main>
  <div class="casa"><div class="techo"></div><div class="pared" id="pared"></div></div>
  <canvas id="patio" width="240" height="50" aria-hidden="true"></canvas>
 </main>
 <dialog id="dia" aria-labelledby="titulo"><div class="d">
- <div class="barra"><button id="salir">Volver</button><p id="info" role="status"></p></div>
+ <div class="barra"><button id="salir">Volver</button><p id="info" role="status"></p><button class="son" aria-label="Música y sonido" aria-pressed="true">♪</button></div>
  <div class="portada" id="portada"><img class="px" id="icono" alt=""><h2 id="titulo"></h2><p id="intro"></p><button class="boton" id="jugar">Jugar</button></div>
  <div id="caja" hidden></div>
  <div id="premio" hidden></div>
 </div></dialog>
-<script src="textos.js"></script>
-<script src="dibujos.js"></script>
+<script src="textos.js?v=2"></script>
+<script src="dibujos.js?v=2"></script>
 <script>let sonido=true;</script>
-<script src="juegos.js"></script>
+<script src="juegos.js?v=2"></script>
+<script src="musica.js?v=2"></script>
 <script>
 {
 const $=s=>document.querySelector(s),PRUEBA=location.hash==='#gordito',K=PRUEBA?'adv-prueba-':'adv-';
 const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(K+k))??d}catch{return d}},poner=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch{}};
 const hechas=new Set(leer('hechas',[])),url={};for(const n in IMG)url[n]=IMG[n].toDataURL();
 document.documentElement.style.setProperty('--cz',`url(${url.corazon})`);
-sonido=leer('sonido',true);const pintaSon=()=>{$('#son').classList.toggle('no',!sonido);$('#son').setAttribute('aria-pressed',sonido)};pintaSon();
-$('#son').onclick=()=>{sonido=!sonido;poner('sonido',sonido);pintaSon();bip(700)};
+sonido=leer('sonido',true);const sones=document.querySelectorAll('.son'),pintaSon=()=>sones.forEach(b=>{b.classList.toggle('no',!sonido);b.setAttribute('aria-pressed',sonido)});pintaSon();
+sones.forEach(b=>b.onclick=()=>{sonido=!sonido;poner('sonido',sonido);pintaSon();sonido?Musica.prender():Musica.apagar()});
+// los celulares solo dejan sonar después de un toque
+for(const e of['click','keydown'])addEventListener(e,()=>{if(sonido){Musica.prender();if(audio?.state==='suspended')audio.resume()}},true);
+document.addEventListener('visibilitychange',()=>Musica.pausa(document.hidden));
 
 const inicio=d=>new Date(...d.fecha),abierta=d=>PRUEBA||new Date()>=inicio(d);
 const aviso=el('p');aviso.id='aviso';aviso.setAttribute('role','status');$('.casa').after(aviso);
