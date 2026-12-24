@@ -64,12 +64,14 @@ canvas.pixel{display:block;width:min(100%,calc(62svh*var(--r)));touch-action:non
 .vale{padding:18px 20px;background:var(--rojo);color:#fff;border:3px dashed #ffb3c4}.vale b{font:400 30px 'Jersey 10',monospace;display:block}
 .hoja{background:var(--crema);color:var(--tinta);padding:22px;display:grid;gap:12px}.hoja h3{font-size:27px;color:#1f459f}.hoja .boton{justify-self:center}
 .sello{justify-self:center;rotate:-7deg;border:5px solid var(--rojo);color:var(--rojo);padding:8px 18px;font:400 40px/1 'Jersey 10',monospace;text-align:center}
+#entrada{position:fixed;inset:0;z-index:9;display:grid;align-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:var(--noche)}#entrada img{width:min(70vw,264px)}#entrada h2{font-size:clamp(50px,14vw,72px)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.v.hoy{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="cielo" aria-hidden="true"></canvas>
+<div id="entrada"><img class="px" id="dibujo" alt=""><h2>Hola, enana</h2><p>Subí el volumen, que hay música.</p><button class="boton" id="entrar">Entrar</button></div>
 <button id="son" class="son" aria-label="Música y sonido" aria-pressed="true">♪</button>
 <header><h1>Nueve ventanas para la enana</h1><p>Una por día, hasta que empiece 2027.</p></header>
 <main>
@@ -82,11 +84,11 @@ canvas.pixel{display:block;width:min(100%,calc(62svh*var(--r)));touch-action:non
  <div id="caja" hidden></div>
  <div id="premio" hidden></div>
 </div></dialog>
-<script src="textos.js?v=2"></script>
-<script src="dibujos.js?v=2"></script>
+<script src="textos.js?v=3"></script>
+<script src="dibujos.js?v=3"></script>
 <script>let sonido=true;</script>
-<script src="juegos.js?v=2"></script>
-<script src="musica.js?v=2"></script>
+<script src="juegos.js?v=3"></script>
+<script src="musica.js?v=3"></script>
 <script>
 {
 const $=s=>document.querySelector(s),PRUEBA=location.hash==='#gordito',K=PRUEBA?'adv-prueba-':'adv-';
@@ -95,8 +97,12 @@ const hechas=new Set(leer('hechas',[])),url={};for(const n in IMG)url[n]=IMG[n].
 document.documentElement.style.setProperty('--cz',`url(${url.corazon})`);
 sonido=leer('sonido',true);const sones=document.querySelectorAll('.son'),pintaSon=()=>sones.forEach(b=>{b.classList.toggle('no',!sonido);b.setAttribute('aria-pressed',sonido)});pintaSon();
 sones.forEach(b=>b.onclick=()=>{sonido=!sonido;poner('sonido',sonido);pintaSon();sonido?Musica.prender():Musica.apagar()});
-// los celulares solo dejan sonar después de un toque
-for(const e of['click','keydown'])addEventListener(e,()=>{if(sonido){Musica.prender();if(audio?.state==='suspended')audio.resume()}},true);
+// Los celulares solo dejan sonar después de un toque: el botón Entrar es ese toque.
+// Los demás eventos la reviven si el celular la frenó.
+const sonar=()=>{if(!sonido)return;Musica.prender();if(audio&&audio.state!=='running')audio.resume()};
+$('#dibujo').src=hoja(66,34,(r,x)=>{pon(x,EL[0],8,9);pon(x,ELLA[0],24,12);pon(x,PEPITO[0],42,18,true);x.drawImage(IMG.corazon,18,-1)}).toDataURL();
+$('#entrar').onclick=()=>{sonar();$('#entrada').hidden=true};
+for(const e of['touchend','click','keydown'])addEventListener(e,()=>{if($('#entrada').hidden)sonar()},{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>Musica.pausa(document.hidden));
 
 const inicio=d=>new Date(...d.fecha),abierta=d=>PRUEBA||new Date()>=inicio(d);

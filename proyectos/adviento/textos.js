@@ -73,7 +73,7 @@ const CARTA = [
  ['Experiencia', 'Mejor amigo desde 2024. Novio desde el 1 de octubre de 2025. En los dos puestos, enamorado de usted.'],
  ['Habilidades', 'Desear suerte en funcional. Hacer llamadas sin cortes. Esperar 10 minutos el momento perfecto para un beso y disimular con un tropezón.'],
  ['A mejorar', 'Cuando juega Boca, solo atiende en el entretiempo.'],
- ['Referencias', 'Pepito. Y Santi, alias Paloma, que sabía todo.'],
+ ['Referencias', 'Pepito. Y también Santi, alias Paloma, y Chila, que sabían todo.'],
  ['Pretensiones', 'Un abrazo por día y besos sin límite.'],
  ['Objetivo a largo plazo', 'Hay una palabra en el crucigrama del 27 que lo explica.'],
  ['', 'Quedo a la espera de su respuesta. La amo. Su gordito.']
